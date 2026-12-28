@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ኦብሴ ሬስቶራንት | ዲጂታል ሜኑ</title>
+  <style>
+    :root { --bg:#fdfaf5; --card:#fff; --ink:#231812; --muted:#6e5a4f; --accent:#7a3e1d; --border:#eadfd3; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,"Noto Sans Ethiopic",sans-serif;background:var(--bg);color:var(--ink);padding:20px 14px 40px;line-height:1.5}
+    .wrap{max-width:520px;margin:0 auto}
+    header{background:var(--accent);color:#fff;border-radius:18px;padding:24px 20px;text-align:center;margin-bottom:18px}
+    header h1{font-size:1.65rem;margin-bottom:4px}
+    .section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+    .section h2{font-size:1.05rem;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+    .item{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px dashed var(--border)}
+    .item:last-child{border-bottom:none}
+    .price{font-weight:700;color:var(--accent)}
+    .call-box{text-align:center;margin-top:16px}
+    .call-btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:999px}
+    footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:20px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>ኦብሴ ሬስቶራንት</h1>
+      <p>Obse Restaurant • አምቦ — ዲጂታል ሜኑ</p>
+    </header>
+    <section class="section">
+      <h2>ምግቦች (Food)</h2>
+      <div class="item"><span>ሱጎ (Sugo)</span><span class="price">120 ብር</span></div>
+      <div class="item"><span>ፍርፍር (Firfir)</span><span class="price">200 ብር</span></div>
+      <div class="item"><span>በያይነት (Beyaynet)</span><span class="price">150 ብር</span></div>
+    </section>
+    <section class="section">
+      <h2>መጠጦች (Drinks)</h2>
+      <div class="item"><span>ቡና (Coffee)</span><span class="price">20 ብር</span></div>
+      <div class="item"><span>ስፕሪስ (Sprite / Spris)</span><span class="price">20 ብር</span></div>
+      <div class="item"><span>ማኪያቶ (Macchiato)</span><span class="price">20 ብር</span></div>
+    </section>
+    <section class="section">
+      <h2>የመክፈቻ ሰዓት (Hours)</h2>
+      <p>ሰኞ – ቅዳሜ፡ 1:30 ቀን – 6:00 ማታ</p>
+    </section>
+    <div class="call-box">
+      <a class="call-btn" href="tel:+251916504476">📞 ይደውሉ፡ 0916504476</a>
+    </div>
+    <footer>እንኳን ደህና መጡ • ዋጋዎች በኢትዮጵያ ብር (ETB)</footer>
+  </div>
+</body>
+</html>
