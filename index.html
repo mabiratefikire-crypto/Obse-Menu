@@ -22,7 +22,8 @@
     .qty{display:flex;align-items:center;gap:8px}
     .qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:#f5efe8;font-weight:700;cursor:pointer}
     .qty span{min-width:20px;text-align:center;font-weight:700}
-    input,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin-top:6px;font-family:inherit}
+    input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin-top:6px;font-family:inherit;background:#fff}
+    .pay-card{background:#faf7f2;border:1px solid var(--border);border-radius:12px;padding:11px;margin-top:8px}
     .btn{display:block;width:100%;text-align:center;padding:12px 14px;border-radius:12px;border:none;font-weight:700;cursor:pointer;text-decoration:none;margin-top:8px}
     .wa{background:#16a34a;color:#fff}
     .copy{background:#222;color:#fff}
@@ -59,10 +60,31 @@
   </div>
 
   <div class="section">
-    <h2>ክፍያ — CBE እና Screenshot</h2>
-    <p><strong>አካውንት፦</strong> <span id="cbeAcc">10005476537578</span></p>
-    <p><strong>ተቀባይ፦</strong> Kebede Olito</p>
-    <button class="btn copy" onclick="copyCbe()">CBE ቁጥር ኮፒ አድርግ</button>
+    <h2>ክፍያ — CBE እና Telebirr</h2>
+
+    <div class="pay-card">
+      <p><strong>CBE አካውንት፦</strong> 10005476537578</p>
+      <p><strong>ተቀባይ፦</strong> Kebede Olito</p>
+      <button class="btn copy" onclick="copyText('10005476537578','CBE አካውንት ኮፒ ተደርጓል።')">CBE ቁጥር ኮፒ አድርግ</button>
+    </div>
+
+    <div class="pay-card">
+      <p><strong>Telebirr ቁጥር፦</strong> 0951667765</p>
+      <button class="btn copy" onclick="copyText('0951667765','Telebirr ቁጥር ኮፒ ተደርጓል።')">Telebirr ቁጥር ኮፒ አድርግ</button>
+    </div>
+
+    <label style="display:block;font-weight:700;margin-top:12px">የክፍያ ዘዴ ይምረጡ</label>
+    <select id="payMethod">
+      <option value="CBE (10005476537578 - Kebede Olito)">CBE (10005476537578 - Kebede Olito)</option>
+      <option value="Telebirr (0951667765)">Telebirr (0951667765)</option>
+    </select>
+
+    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700">
+      <input id="paidCheck" type="checkbox" style="width:auto;margin:0" />
+      ክፍያውን ፈጽሜያለሁ (የደንበኛ ማረጋገጫ)
+    </label>
+
+    <input id="txRef" placeholder="የክፍያ ማጣቀሻ / FT ቁጥር (አማራጭ)" />
 
     <label style="display:block;font-weight:700;margin-top:12px">የክፍያ Screenshot (ፎቶ) ይምረጡ</label>
     <input id="payScreenshot" type="file" accept="image/*" onchange="previewFile()" />
@@ -70,8 +92,11 @@
       <img id="previewImg" alt="የክፍያ screenshot" />
       <p id="fileName" style="font-size:.82rem;color:var(--muted);margin-top:4px"></p>
     </div>
-    <button class="btn wa" onclick="sharePayment()">Screenshot / ትዕዛዝ አጋራ (Share)</button>
-    <p style="font-size:.82rem;color:var(--muted);margin-top:8px">ማሳሰቢያ፦ ከመክፈልዎ በፊት የአካውንቱን ስም (Kebede Olito) በCBE መተግበሪያ ያረጋግጡ።</p>
+    <button class="btn wa" onclick="sharePayment()">ትዕዛዝ + Screenshot አጋራ (Share)</button>
+
+    <p style="font-size:.82rem;color:var(--muted);margin-top:8px">
+      ማሳሰቢያ፦ ይህ ማረጋገጫ የደንበኛ ቅጽ ብቻ ነው፤ ትዕዛዝ የሚጀመረው ክፍያው በCBE (Kebede Olito) ወይም በTelebirr (0951667765) መግባቱ በሰራተኛ ሲረጋገጥ ነው።
+    </p>
   </div>
 
   <div class="section">
@@ -144,12 +169,15 @@ function buildOrderText(){
   const selected = items.filter(i=>i.qty>0);
   const name = document.getElementById('custName').value.trim() || 'ያልተጠቀሰ';
   const table = document.getElementById('tableNo').value.trim() || 'ያልተጠቀሰ';
+  const method = document.getElementById('payMethod').value;
+  const paid = document.getElementById('paidCheck').checked ? 'አዎ (ደንበኛ አረጋግጧል)' : 'አልተረጋገጠም';
+  const ref = document.getElementById('txRef').value.trim() || 'ያልተጠቀሰ';
+  const file = document.getElementById('payScreenshot').files[0];
   const lines = selected.length
     ? selected.map(i=>`- ${i.name} x${i.qty} (${i.price*i.qty} ብር)`).join('\n')
     : '- (ዕቃ አልተመረጠም)';
-  const file = document.getElementById('payScreenshot').files[0];
-  const payNote = file ? `የክፍያ screenshot ተመርጧል (${file.name}) — በWhatsApp አያይዤ እልካለሁ።` : 'የክፍያ screenshot አልተመረጠም።';
-  return `አብሴ ሬስቶራንት ትዕዛዝ\nስም: ${name}\nጠረጴዛ/አማራጭ: ${table}\n${lines}\nጠቅላላ: ${getTotal()} ብር\n${payNote}`;
+  const shotNote = file ? `Screenshot: ${file.name} (አያይዤ እልካለሁ)` : 'Screenshot: አልተመረጠም';
+  return `አብሴ ሬስቶራንት ትዕዛዝ\nስም: ${name}\nጠረጴዛ/አማራጭ: ${table}\n${lines}\nጠቅላላ: ${getTotal()} ብር\nየክፍያ ዘዴ: ${method}\nክፍያ ተረጋግጧል?: ${paid}\nFT / ማጣቀሻ: ${ref}\n${shotNote}`;
 }
 function sendOrderWhatsApp(){
   const selected = items.filter(i=>i.qty>0);
@@ -176,7 +204,7 @@ async function sharePayment(){
       return;
     }catch(e){}
   }
-  alert('ስልክዎ ቀጥታ የፋይል Share ካልደገፈ፣ መጀመሪያ "ትዕዛዝ በWhatsApp ላክ" ይጫኑና በWhatsApp ውስጥ Attach አድርገው የscreenshot ፎቶውን ይላኩ።');
+  alert('ስልክዎ ቀጥታ የፋይል Share ካልደገፈ፣ WhatsApp ይከፈታል፤ እባክዎ የscreenshot ፎቶውን Attach አድርገው ይላኩ።');
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank');
 }
 function sendFeedback(){
@@ -185,9 +213,9 @@ function sendFeedback(){
   const msg = `አብሴ ሬስቶራንት አስተያየት:\n${fb}`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
 }
-function copyCbe(){
-  navigator.clipboard?.writeText('10005476537578');
-  alert('CBE አካውንት 10005476537578 ኮፒ ተደርጓል።');
+function copyText(val, msg){
+  navigator.clipboard?.writeText(val);
+  alert(msg);
 }
 render();
 </script>
