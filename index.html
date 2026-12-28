@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="am">
 <head>
@@ -21,10 +22,12 @@
     .qty{display:flex;align-items:center;gap:8px}
     .qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:#f5efe8;font-weight:700;cursor:pointer}
     .qty span{min-width:20px;text-align:center;font-weight:700}
-    .box input,.box textarea,input,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin-top:6px;font-family:inherit}
+    input,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin-top:6px;font-family:inherit}
     .btn{display:block;width:100%;text-align:center;padding:12px 14px;border-radius:12px;border:none;font-weight:700;cursor:pointer;text-decoration:none;margin-top:8px}
     .wa{background:#16a34a;color:#fff}
     .copy{background:#222;color:#fff}
+    .preview{margin-top:10px;display:none}
+    .preview img{max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--border)}
     .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);padding:12px 16px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
     .bar-inner{max-width:540px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
     .bar-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer}
@@ -56,10 +59,18 @@
   </div>
 
   <div class="section">
-    <h2>ክፍያ — CBE</h2>
+    <h2>ክፍያ — CBE እና Screenshot</h2>
     <p><strong>አካውንት፦</strong> <span id="cbeAcc">10005476537578</span></p>
     <p><strong>ተቀባይ፦</strong> Kebede Olito</p>
     <button class="btn copy" onclick="copyCbe()">CBE ቁጥር ኮፒ አድርግ</button>
+
+    <label style="display:block;font-weight:700;margin-top:12px">የክፍያ Screenshot (ፎቶ) ይምረጡ</label>
+    <input id="payScreenshot" type="file" accept="image/*" onchange="previewFile()" />
+    <div class="preview" id="previewBox">
+      <img id="previewImg" alt="የክፍያ screenshot" />
+      <p id="fileName" style="font-size:.82rem;color:var(--muted);margin-top:4px"></p>
+    </div>
+    <button class="btn wa" onclick="sharePayment()">Screenshot / ትዕዛዝ አጋራ (Share)</button>
     <p style="font-size:.82rem;color:var(--muted);margin-top:8px">ማሳሰቢያ፦ ከመክፈልዎ በፊት የአካውንቱን ስም (Kebede Olito) በCBE መተግበሪያ ያረጋግጡ።</p>
   </div>
 
@@ -129,14 +140,44 @@ function render(){
   });
   updateTotal();
 }
+function buildOrderText(){
+  const selected = items.filter(i=>i.qty>0);
+  const name = document.getElementById('custName').value.trim() || 'ያልተጠቀሰ';
+  const table = document.getElementById('tableNo').value.trim() || 'ያልተጠቀሰ';
+  const lines = selected.length
+    ? selected.map(i=>`- ${i.name} x${i.qty} (${i.price*i.qty} ብር)`).join('\n')
+    : '- (ዕቃ አልተመረጠም)';
+  const file = document.getElementById('payScreenshot').files[0];
+  const payNote = file ? `የክፍያ screenshot ተመርጧል (${file.name}) — በWhatsApp አያይዤ እልካለሁ።` : 'የክፍያ screenshot አልተመረጠም።';
+  return `አብሴ ሬስቶራንት ትዕዛዝ\nስም: ${name}\nጠረጴዛ/አማራጭ: ${table}\n${lines}\nጠቅላላ: ${getTotal()} ብር\n${payNote}`;
+}
 function sendOrderWhatsApp(){
   const selected = items.filter(i=>i.qty>0);
   if(!selected.length){ alert('እባክዎ መጀመሪያ ምግብ ወይም መጠጥ ይምረጡ።'); return; }
-  const name = document.getElementById('custName').value.trim() || 'ያልተጠቀሰ';
-  const table = document.getElementById('tableNo').value.trim() || 'ያልተጠቀሰ';
-  const lines = selected.map(i=>`- ${i.name} x${i.qty} (${i.price*i.qty} ብር)`).join('\n');
-  const msg = `አብሴ ሬስቶራንት ትዕዛዝ\nስም: ${name}\nጠረጴዛ/አማራጭ: ${table}\n${lines}\nጠቅላላ: ${getTotal()} ብር`;
+  const msg = buildOrderText();
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function previewFile(){
+  const file = document.getElementById('payScreenshot').files[0];
+  const box = document.getElementById('previewBox');
+  const img = document.getElementById('previewImg');
+  const label = document.getElementById('fileName');
+  if(!file){ box.style.display='none'; return; }
+  img.src = URL.createObjectURL(file);
+  label.textContent = 'ፋይል፦ ' + file.name;
+  box.style.display = 'block';
+}
+async function sharePayment(){
+  const file = document.getElementById('payScreenshot').files[0];
+  const text = buildOrderText();
+  if(navigator.canShare && file && navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({ title:'አብሴ ሬስቶራንት ክፍያ', text, files:[file] });
+      return;
+    }catch(e){}
+  }
+  alert('ስልክዎ ቀጥታ የፋይል Share ካልደገፈ፣ መጀመሪያ "ትዕዛዝ በWhatsApp ላክ" ይጫኑና በWhatsApp ውስጥ Attach አድርገው የscreenshot ፎቶውን ይላኩ።');
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank');
 }
 function sendFeedback(){
   const fb = document.getElementById('fbText').value.trim();
