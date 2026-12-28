@@ -1,52 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="am">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ኦብሴ ሬስቶራንት | ዲጂታል ሜኑ</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>አብሴ ሬስቶራንት | Obse Restaurant</title>
   <style>
-    :root { --bg:#fdfaf5; --card:#fff; --ink:#231812; --muted:#6e5a4f; --accent:#7a3e1d; --border:#eadfd3; }
+    :root{--bg:#faf7f2;--card:#fff;--accent:#6b3e26;--ink:#222;--muted:#666;--border:#e6ddd3}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:system-ui,-apple-system,"Noto Sans Ethiopic",sans-serif;background:var(--bg);color:var(--ink);padding:20px 14px 40px;line-height:1.5}
-    .wrap{max-width:520px;margin:0 auto}
-    header{background:var(--accent);color:#fff;border-radius:18px;padding:24px 20px;text-align:center;margin-bottom:18px}
-    header h1{font-size:1.65rem;margin-bottom:4px}
-    .section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
-    .section h2{font-size:1.05rem;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
-    .item{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px dashed var(--border)}
-    .item:last-child{border-bottom:none}
-    .price{font-weight:700;color:var(--accent)}
-    .call-box{text-align:center;margin-top:16px}
-    .call-btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:999px}
-    footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:20px}
+    body{font-family:system-ui,-apple-system,"Noto Sans Ethiopic",sans-serif;background:var(--bg);color:var(--ink);padding:16px 14px 96px;line-height:1.45}
+    .wrap{max-width:540px;margin:0 auto}
+    header{background:var(--accent);color:#fff;border-radius:16px;padding:20px 18px;text-align:center;margin-bottom:14px}
+    header h1{font-size:1.5rem;margin-bottom:4px}
+    .tabs{display:flex;gap:8px;margin-bottom:14px}
+    .tab{flex:1;padding:10px;border:1px solid var(--border);background:#fff;border-radius:12px;font-weight:700;cursor:pointer}
+    .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+    .section h2{font-size:1rem;color:var(--accent);margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border)}
+    .row:last-child{border-bottom:none}
+    .qty{display:flex;align-items:center;gap:8px}
+    .qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:#f5efe8;font-weight:700;cursor:pointer}
+    .qty span{min-width:20px;text-align:center;font-weight:700}
+    .box input,.box textarea,input,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin-top:6px;font-family:inherit}
+    .btn{display:block;width:100%;text-align:center;padding:12px 14px;border-radius:12px;border:none;font-weight:700;cursor:pointer;text-decoration:none;margin-top:8px}
+    .wa{background:#16a34a;color:#fff}
+    .copy{background:#222;color:#fff}
+    .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);padding:12px 16px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+    .bar-inner{max-width:540px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .bar-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>ኦብሴ ሬስቶራንት</h1>
-      <p>Obse Restaurant • አምቦ — ዲጂታል ሜኑ</p>
-    </header>
-    <section class="section">
-      <h2>ምግቦች (Food)</h2>
-      <div class="item"><span>ሱጎ (Sugo)</span><span class="price">120 ብር</span></div>
-      <div class="item"><span>ፍርፍር (Firfir)</span><span class="price">200 ብር</span></div>
-      <div class="item"><span>በያይነት (Beyaynet)</span><span class="price">150 ብር</span></div>
-    </section>
-    <section class="section">
-      <h2>መጠጦች (Drinks)</h2>
-      <div class="item"><span>ቡና (Coffee)</span><span class="price">20 ብር</span></div>
-      <div class="item"><span>ስፕሪስ (Sprite / Spris)</span><span class="price">20 ብር</span></div>
-      <div class="item"><span>ማኪያቶ (Macchiato)</span><span class="price">20 ብር</span></div>
-    </section>
-    <section class="section">
-      <h2>የመክፈቻ ሰዓት (Hours)</h2>
-      <p>ሰኞ – ቅዳሜ፡ 1:30 ቀን – 6:00 ማታ</p>
-    </section>
-    <div class="call-box">
-      <a class="call-btn" href="tel:+251916504476">📞 ይደውሉ፡ 0916504476</a>
-    </div>
-    <footer>እንኳን ደህና መጡ • ዋጋዎች በኢትዮጵያ ብር (ETB)</footer>
+<div class="wrap">
+  <header>
+    <h1>አብሴ ሬስቶራንት</h1>
+    <p>Obse Restaurant • አምቦ — ዲጂታል ሜኑ እና ትዕዛዝ</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="setFilter('all',this)">ሁሉም</button>
+    <button class="tab" onclick="setFilter('food',this)">ምግብ</button>
+    <button class="tab" onclick="setFilter('drink',this)">መጠጥ</button>
   </div>
+
+  <div class="section">
+    <h2>ሜኑ (Menu)</h2>
+    <div id="menu"></div>
+  </div>
+
+  <div class="section" id="orderBox">
+    <h2>የትዕዛዝ መረጃ (WhatsApp: 0951327812)</h2>
+    <input id="custName" placeholder="ስም (አማራጭ)" />
+    <input id="tableNo" placeholder="የጠረጴዛ ቁጥር ወይም Takeaway" />
+    <button class="btn wa" onclick="sendOrderWhatsApp()">ትዕዛዝ በWhatsApp ላክ</button>
+  </div>
+
+  <div class="section">
+    <h2>ክፍያ — CBE</h2>
+    <p><strong>አካውንት፦</strong> <span id="cbeAcc">10005476537578</span></p>
+    <p><strong>ተቀባይ፦</strong> Kebede Olito</p>
+    <button class="btn copy" onclick="copyCbe()">CBE ቁጥር ኮፒ አድርግ</button>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:8px">ማሳሰቢያ፦ ከመክፈልዎ በፊት የአካውንቱን ስም (Kebede Olito) በCBE መተግበሪያ ያረጋግጡ።</p>
+  </div>
+
+  <div class="section">
+    <h2>አስተያየት (Feedback)</h2>
+    <textarea id="fbText" rows="2" placeholder="አስተያየትዎን ይጻፉ..."></textarea>
+    <button class="btn copy" onclick="sendFeedback()">አስተያየት በWhatsApp ላክ</button>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div>
+      <div style="font-size:.8rem;color:var(--muted)">ጠቅላላ ድምር</div>
+      <div id="totalText" style="font-size:1.1rem;font-weight:800">0 ብር</div>
+    </div>
+    <button class="bar-btn" onclick="document.getElementById('orderBox').scrollIntoView({behavior:'smooth'})">ወደ ትዕዛዝ</button>
+  </div>
+</div>
+
+<script>
+const WA = '251951327812';
+const items = [
+  {name:'ሱጎ (Sugo)', price:120, cat:'food', qty:0},
+  {name:'ፍርፍር (Firfir)', price:200, cat:'food', qty:0},
+  {name:'በያይነት (Beyaynet)', price:150, cat:'food', qty:0},
+  {name:'ቡና (Coffee)', price:20, cat:'drink', qty:0},
+  {name:'ማኪያቶ (Macchiato)', price:20, cat:'drink', qty:0},
+  {name:'Mirinda', price:100, cat:'drink', qty:0},
+  {name:'Pepsi', price:100, cat:'drink', qty:0},
+  {name:'SoFi malt', price:90, cat:'drink', qty:0},
+  {name:'Apple', price:70, cat:'drink', qty:0}
+];
+let currentFilter = 'all';
+
+function setFilter(cat, el){
+  currentFilter = cat;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+function changeQty(idx, delta){
+  items[idx].qty = Math.max(0, items[idx].qty + delta);
+  render();
+}
+function getTotal(){
+  return items.reduce((s,i)=>s + i.price*i.qty, 0);
+}
+function updateTotal(){
+  document.getElementById('totalText').textContent = getTotal() + ' ብር';
+}
+function render(){
+  const root = document.getElementById('menu');
+  root.innerHTML = '';
+  items.forEach((it, idx)=>{
+    if(currentFilter !== 'all' && it.cat !== currentFilter) return;
+    const div = document.createElement('div');
+    div.className = 'row';
+    div.innerHTML = `
+      <div><strong>${it.name}</strong><div style="color:var(--muted);font-size:.9rem">${it.price} ብር</div></div>
+      <div class="qty">
+        <button onclick="changeQty(${idx},-1)">-</button>
+        <span>${it.qty}</span>
+        <button onclick="changeQty(${idx},1)">+</button>
+      </div>`;
+    root.appendChild(div);
+  });
+  updateTotal();
+}
+function sendOrderWhatsApp(){
+  const selected = items.filter(i=>i.qty>0);
+  if(!selected.length){ alert('እባክዎ መጀመሪያ ምግብ ወይም መጠጥ ይምረጡ።'); return; }
+  const name = document.getElementById('custName').value.trim() || 'ያልተጠቀሰ';
+  const table = document.getElementById('tableNo').value.trim() || 'ያልተጠቀሰ';
+  const lines = selected.map(i=>`- ${i.name} x${i.qty} (${i.price*i.qty} ብር)`).join('\n');
+  const msg = `አብሴ ሬስቶራንት ትዕዛዝ\nስም: ${name}\nጠረጴዛ/አማራጭ: ${table}\n${lines}\nጠቅላላ: ${getTotal()} ብር`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function sendFeedback(){
+  const fb = document.getElementById('fbText').value.trim();
+  if(!fb){ alert('እባክዎ አስተያየት ይጻፉ።'); return; }
+  const msg = `አብሴ ሬስቶራንት አስተያየት:\n${fb}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function copyCbe(){
+  navigator.clipboard?.writeText('10005476537578');
+  alert('CBE አካውንት 10005476537578 ኮፒ ተደርጓል።');
+}
+render();
+</script>
 </body>
 </html>
